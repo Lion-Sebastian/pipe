@@ -1,0 +1,662 @@
+/* =========================================================
+   1. ESTILOS GENERALES Y FUENTES (Efecto de Inmersión)
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    /* El fondo inicial detrás de todo es un azul cielo claro */
+    background-color: #a5f3fc; 
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fondo especial que simula la profundidad del mar al bajar */
+.ocean-depth-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Degradado: empieza en azul cielo translúcido, pasa por turquesa, azul marino y termina en abisal */
+    background: linear-gradient(to bottom, 
+        rgba(165, 243, 252, 0.3) 0%, 
+        #00acc1 15%, 
+        #007c91 35%, 
+        #0f2027 60%, 
+        #050b0d 100%
+    );
+    z-index: 1; /* Detrás del contenido, pero encima del fondo plano del body */
+    pointer-events: none;
+}
+
+/* =========================================================
+   2. CONTENEDOR CON SCROLL
+   ========================================================= */
+.scroll-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.page-section {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+/* Tarjetas con efecto de cristal marino */
+.ocean-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.ocean-card:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================================================
+   3. SECCIÓN HERO (PORTADA)
+   ========================================================= */
+.main-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    color: #e0f7fa;
+    text-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.swimming-fish {
+    font-size: 3rem;
+    margin-top: 25px;
+    display: inline-block;
+    animation: swim 4s ease-in-out infinite;
+}
+
+@keyframes swim {
+    0%, 100% { transform: translateX(-15px) rotateY(0deg); }
+    50% { transform: translateX(15px) rotateY(180deg); }
+}
+
+/* =========================================================
+   4. CUENTA REGRESIVA
+   ========================================================= */
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.time-block {
+    background: rgba(0, 188, 212, 0.15);
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 188, 212, 0.25);
+}
+
+.time-block span {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #4dd0e1;
+}
+
+.time-block p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* =========================================================
+   5. BOTONES DE MOMENTOS FAVORITOS
+   ========================================================= */
+.memory-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.memory-btn {
+    background: linear-gradient(90deg, #00acc1, #007c91);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 172, 193, 0.3);
+}
+
+.memory-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(0, 172, 193, 0.5);
+}
+
+/* =========================================================
+   6. CARTA DE AMOR
+   ========================================================= */
+.letter-box {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 18px;
+    text-align: left;
+    margin-top: 20px;
+    border-left: 4px solid #4dd0e1;
+}
+
+.letter-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+.letter-signature {
+    display: block;
+    text-align: right;
+    margin-top: 20px;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    color: #ff8a80;
+}
+
+/* =========================================================
+   7. REPRODUCTOR DE MÚSICA
+   ========================================================= */
+.music-player {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.player-img-area {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #00acc1;
+    box-shadow: 0 0 15px rgba(0, 172, 193, 0.4);
+}
+
+.player-img-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Animación de rotación del disco al sonar */
+.player-img-area.playing img {
+    animation: rotateDisc 10s linear infinite;
+}
+
+@keyframes rotateDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.song-details .name {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.song-details .artist {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+/* Barra de Progreso */
+.progress-area {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin: 20px 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #4dd0e1;
+    border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Controles */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.control-btn:hover {
+    transform: scale(1.2);
+}
+
+/* Lista de reproducción */
+.playlist-list {
+    margin-top: 20px;
+    text-align: left;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.playlist-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.playlist-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.playlist-item.active {
+    background: rgba(0, 188, 212, 0.2);
+    border-left: 3px solid #00acc1;
+}
+
+/* =========================================================
+   8. PANELES LATERALES FLOTANTES
+   ========================================================= */
+.side-panel {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 260px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+
+/* Panel Izquierdo */
+.left-panel {
+    left: -320px; /* Escondido */
+}
+
+.left-panel.show-panel {
+    left: 20px; /* Se desliza a la vista */
+    opacity: 1;
+}
+
+/* Panel Derecho */
+.right-panel {
+    right: -320px; /* Escondido */
+}
+
+.right-panel.show-panel {
+    right: 20px; /* Se desliza a la vista */
+    opacity: 1;
+}
+
+/* Botón cerrar panel (X) */
+.close-panel-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 138, 128, 0.15);
+    color: #ff8a80;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+
+.close-panel-btn:hover {
+    background: rgba(255, 138, 128, 0.4);
+}
+
+/* Estilo Polaroid */
+.polaroid {
+    background: white;
+    padding: 10px 10px 20px 10px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    transform: rotate(-3deg);
+}
+
+.polaroid img {
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+}
+
+.polaroid-text {
+    font-family: 'Pacifico', cursive;
+    color: #333333;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* Estilo Firma de Amor stamp */
+.love-stamp {
+    text-align: center;
+    padding: 10px;
+}
+
+.stamp-icon {
+    font-size: 2.5rem;
+    display: inline-block;
+    animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.love-stamp h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4rem;
+    color: #e0f7fa;
+    margin-top: 10px;
+}
+
+.stamp-date {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 8px;
+}
+
+/* Botón flotante para restaurar detalles */
+.show-panels-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 188, 212, 0.8);
+    backdrop-filter: blur(5px);
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 1010;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.show-panels-btn:hover {
+    transform: scale(1.05);
+    background: #00acc1;
+}
+
+/* Ocultar paneles en móviles para que no tapen el contenido */
+@media (max-width: 1024px) {
+    .side-panel {
+        display: none !important;
+    }
+    .show-panels-btn {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   9. VENTANA EMERGENTE (MODAL RECUERDOS)
+   ========================================================= */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex; /* Se activa con JS */
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #112d37, #1b4958);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    max-width: 500px;
+    width: 90%;
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: rgba(255,255,255,0.7);
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+.modal-body {
+    text-align: center;
+}
+
+.modal-image {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.modal-body h2 {
+    font-family: 'Pacifico', cursive;
+    color: #4dd0e1;
+}
+
+.modal-body p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.85;
+    margin-top: 10px;
+}
+
+/* =========================================================
+   10. EFECTOS ESPECIALES (BURBUJAS Y CLIC DE ESTRELLAS)
+   ========================================================= */
+.bubbles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Burbujas normales */
+.bubble-particle {
+    position: absolute;
+    bottom: -50px;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    animation: floatUp 10s linear infinite;
+}
+
+/* Burbujas emoji (Shine) */
+.bubble-shine {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.2rem;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Estrellas mágicas al hacer clic */
+.click-star {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.5rem;
+    z-index: 9999;
+    animation: starExplode 0.8s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+    transform: translate(-50%, -50%);
+}
+
+@keyframes starExplode {
+    0% {
+        transform: translate(-50%, -50%) translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   11. SECCIÓN DE APODOS (NUEVO: PRESIONAME)
+   ========================================================= */
+.nickname-card {
+    background: rgba(5, 11, 13, 0.4) !important; /* Más profundo y oscuro */
+    border: 1px solid rgba(0, 188, 212, 0.2) !important;
+}
+
+.nickname-display-container {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    border-radius: 18px;
+    margin: 25px auto;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.nickname-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: #e0f7fa;
+    text-shadow: 0 0 10px rgba(77, 208, 225, 0.6);
+    transition: transform 0.3s ease;
+}
+
+/* Botón "PRESIONAME" animado */
+.press-me-btn {
+    background: linear-gradient(135deg, #ff4081, #ff80ab);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255, 64, 129, 0.4);
+    letter-spacing: 1px;
+}
+
+.press-me-btn:hover {
+    transform: scale(1.08) rotate(-1deg);
+    box-shadow: 0 10px 25px rgba(255, 64, 129, 0.6);
+    background: linear-gradient(135deg, #f50057, #ff4081);
+}
+
+.press-me-btn:active {
+    transform: scale(0.95);
+}
+
+/* Animación cuando el texto cambia */
+.pop-anim {
+    animation: popEffect 0.4s ease-out;
+}
+
+@keyframes popEffect {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
